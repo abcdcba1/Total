@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.board.accounts.AccountsMapper">
+  <insert id="createAccount" parameterType="com.example.board.accounts.AccountsEntities$Account"
+          useGeneratedKeys="true" keyProperty="id">
+    INSERT INTO accounts (username, password, email)
+    VALUES (#{username,jdbcType=VARCHAR}, #{password,jdbcType=VARCHAR}, #{email,jdbcType=VARCHAR})
+  </insert>
+  <insert id="createUser" parameterType="com.example.board.accounts.AccountsEntities$User">
+    INSERT INTO users (id, nickname, bio, url)
+    VALUES (#{id,jdbcType=INTEGER}, #{nickname,jdbcType=VARCHAR}, #{bio,jdbcType=VARCHAR}, #{url,jdbcType=VARCHAR})
+  </insert>
+  <select id="checkUsername" parameterType="String" resultType="int">
+    SELECT count(*) from accounts where username = #{username,jdbcType=VARCHAR}
+  </select>
+  <select id="getEncPasswordByUsername" parameterType="String" resultType="com.example.board.accounts.AccountsEntities$BasicLogin">
+    SELECT id, password from accounts where username = #{username,jdbcType=VARCHAR}
+  </select>
+  <select id="getEncPasswordById" parameterType="int" resultType="String">
+    SELECT password from accounts where id = #{id,jdbcType=INTEGER}
+  </select>
+  <update id="changePassword" parameterType="com.example.board.accounts.AccountsEntities$Account">
+    UPDATE accounts 
+    SET 
+      password=#{password,jdbcType=VARCHAR}, 
+      updated_at=CURRENT_TIMESTAMP 
+    where id=#{id,jdbcType=INTEGER}
+  </update>
+  <delete id="deleteMemberById" parameterType="int">
+    DELETE FROM accounts where id=#{id,jdbcType=INTEGER}
+  </delete>
+</mapper>

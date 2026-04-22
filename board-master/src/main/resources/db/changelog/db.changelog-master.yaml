@@ -1,0 +1,20 @@
+databaseChangeLog:
+  - include: {file : "account/0001_init_log.sql", relativeToChangelogFile: true}
+  - include: {file : "user/0001_init_log.sql", relativeToChangelogFile: true}
+  - include: {file : "account/0002_create_accounts_table.sql", relativeToChangelogFile: true}
+  - include: {file : "user/0002_create_users_table.sql", relativeToChangelogFile: true}
+  - include: {file : "session/0001_create_sessios_table.sql", relativeToChangelogFile: true}
+  - include: {file : "session/0002_add_account_id_and_updated_at_index.sql", relativeToChangelogFile: true}
+  - include: {file : "user/0003_modify_id_fk.sql", relativeToChangelogFile: true}
+  - include: {file : "session/0003_modify_account_id_fk.sql", relativeToChangelogFile: true}
+  - include: {file : "user/0004_add_updated_at.sql", relativeToChangelogFile: true}
+  - include: {file : "board/0001_create_board_table.sql", relativeToChangelogFile: true}
+  - include: {file : "board/0002_create_board_content_table.sql", relativeToChangelogFile: true}
+  - include: {file : "comments/0001_create_comment_table.sql", relativeToChangelogFile: true}
+  - include: {file : "account/0003_create_username_varchar_index.sql", relativeToChangelogFile: true}
+  - include: {file : "user/0005_create_nickname_varchar_index.sql", relativeToChangelogFile: true}
+  - include: {file : "account/0004_modify_username_index.sql", relativeToChangelogFile: true}
+  - include: {file : "user/0006_modify_nickname_index.sql", relativeToChangelogFile: true}
+  - include: {file : "evaluations/0001_postgis_extension_on.sql", relativeToChangelogFile: true}
+  - include: {file : "evaluations/0002_create_evaluations_table_add.sql", relativeToChangelogFile: true}
+  - include: {file : "chat/0001_create_chat_rooms_table.sql", relativeToChangelogFile: true}

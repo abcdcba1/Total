@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.board.posts.PostsMapper">
+  <insert id="addHeader" parameterType="com.example.board.posts.PostsEntities$RootPost"
+          useGeneratedKeys="true" keyProperty="id">
+    INSERT INTO boards (user_id, title) 
+    VALUES (#{userId,jdbcType=INTEGER}, #{title,jdbcType=VARCHAR})
+  </insert>
+  <insert id="addContent" parameterType="com.example.board.posts.PostsEntities$RootPost">
+    INSERT INTO boards_content (id, html, content)
+    VALUES (#{id,jdbcType=BIGINT}, #{html,jdbcType=VARCHAR}, #{content,jdbcType=VARCHAR})
+  </insert>
+
+  <insert id="addChildHeader" parameterType="com.example.board.posts.PostsEntities$ChildPost"
+          useGeneratedKeys="true" keyProperty="id">
+    INSERT INTO boards (user_id, title, parent_id)
+    SELECT
+      #{userId,jdbcType=INTEGER},
+      #{title,jdbcType=VARCHAR},
+      #{parentId,jdbcType=BIGINT}
+    FROM boards
+    WHERE 
+      id = #{parentId,jdbcType=BIGINT}
+      AND id = parent_id
+  </insert>
+  <insert id="addChildContent" parameterType="com.example.board.posts.PostsEntities$ChildPost">
+    INSERT INTO boards_content (id, html, content)
+    VALUES (#{id,jdbcType=BIGINT}, #{html,jdbcType=VARCHAR}, #{content,jdbcType=VARCHAR})
+  </insert>
+
+  <update id="setParant" parameterType="Long">
+    UPDATE boards 
+    SET 
+      parent_id = #{id,jdbcType=BIGINT}
+    where id=#{id,jdbcType=BIGINT}
+  </update>
+  <select id="getRootHeader" parameterType="com.example.board.posts.PostsEntities$RootPost" resultType="Integer">
+    SELECT user_id
+    from boards
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <select id="getPostCount" parameterType="com.example.board.posts.PostsEntities$PostListCondition"
+          resultType="int">
+    SELECT COUNT(*)
+    FROM boards
+  </select>
+  <select id="getPosts" parameterType="com.example.board.posts.PostsEntities$PostListCondition"
+          resultType="com.example.board.posts.PostsEntities$PostHeaderDetail">
+    SELECT 
+      p.id as id,
+      p.parent_id as parentId,
+      p.title as title,
+      p.created_at as createdAt,
+      u.id as userId,
+      u.nickname as nickname, 
+      u.url as url,
+      p.is_deleted as isDeleted
+    FROM (
+      SELECT id 
+      FROM public.boards 
+      ORDER BY parent_id DESC, id ASC 
+      LIMIT #{limit,jdbcType=INTEGER} OFFSET #{offset,jdbcType=INTEGER}
+    ) AS cover
+    JOIN public.boards p ON p.id = cover.id
+    LEFT JOIN public.users u ON p.user_id = u.id;
+  </select>
+  <select id="getPost" parameterType="Long"
+          resultType="com.example.board.posts.PostsEntities$PostDetail">
+    SELECT
+      p.id as id,
+      c.content as content,
+      c.html as html,
+      p.parent_id as parentId,
+      p.title as title,
+      p.created_at as createdAt,
+      u.id as userId,
+      u.nickname as nickname, 
+      u.url as url,
+      p.is_deleted as isDeleted
+    FROM
+      boards_content c
+    JOIN public.boards p ON p.id = c.id
+    LEFT JOIN public.users u ON p.user_id = u.id
+    WHERE p.id = #{id,jdbcType=BIGINT}
+  </select>
+  <select id="getPostsByRange" parameterType="com.example.board.posts.PostsEntities$PostListRange"
+          resultType="com.example.board.posts.PostsEntities$PostHeaderDetail">
+    SELECT 
+      p.id as id,
+      p.parent_id as parentId,
+      p.title as title,
+      p.created_at as createdAt,
+      u.id as userId,
+      u.nickname as nickname, 
+      u.url as url,
+      p.is_deleted as isDeleted
+    FROM (
+      SELECT id 
+      FROM public.boards 
+      <where>
+        <if test="e != null">
+          AND id &lt;= #{e,jdbcType=BIGINT}
+        </if>
+      </where>
+      ORDER BY id DESC 
+      LIMIT #{limit,jdbcType=INTEGER}
+    ) AS cover
+    JOIN public.boards p ON p.id = cover.id
+    LEFT JOIN public.users u ON p.user_id = u.id
+  </select>
+  <select id="getRecentPostId" resultType="Long">
+    SELECT max(id)
+    FROM boards
+  </select>
+  <update id="modifyRootHeader" parameterType="com.example.board.posts.PostsEntities$RootPost">
+    UPDATE boards
+    SET
+      title = #{title,jdbcType=VARCHAR},
+      updated_at = CURRENT_TIMESTAMP
+    where id = #{id,jdbcType=BIGINT}
+    and user_id = #{userId,jdbcType=INTEGER}
+  </update>
+  <update id="modifyRootContent" parameterType="com.example.board.posts.PostsEntities$RootPost">
+    UPDATE boards_content
+    SET
+      html = #{html,jdbcType=VARCHAR},
+      content = #{content,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="markDeleted" parameterType="Long">
+    UPDATE boards
+    SET
+      is_deleted = true
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

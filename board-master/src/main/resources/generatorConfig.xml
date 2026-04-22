@@ -1,0 +1,19 @@
+<!DOCTYPE generatorConfiguration PUBLIC
+        "-//mybatis.org//DTD MyBatis Generator Configuration 1.0//EN"
+        "http://mybatis.org/dtd/mybatis-generator-config_1_0.dtd">
+<generatorConfiguration>
+    <context id="simple" targetRuntime="MyBatis3Simple">
+        <jdbcConnection driverClass="org.postgresql.Driver"
+                        connectionURL="jdbc:postgresql://postgres:${POSTGRES_PORT}/${POSTGRES_DB}"
+                        userId="${POSTGRES_USER}"
+                        password="${POSTGRES_PASSWORD}"/>
+        <javaModelGenerator targetPackage="com.example.board.model"
+                            targetProject="src/main/java"/>
+        <sqlMapGenerator targetPackage="mapper"
+                         targetProject="src/main/resources"/>
+        <javaClientGenerator type="XMLMAPPER"
+                             targetPackage="com.example.board.mapper"
+                             targetProject="src/main/java"/>
+        <table tableName="TABLE" />
+    </context>
+</generatorConfiguration>

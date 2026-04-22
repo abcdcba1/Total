@@ -1,0 +1,24 @@
+/* explorer.css */
+body { margin: 0; background: #001b35; font-family: sans-serif; }
+#map { height: 100vh; background: #001b35; }
+
+/* 모달 스타일 */
+.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 1000; justify-content: center; align-items: center; }
+.modal.active { display: flex; } /* 스벨트 제어용 */
+
+.modal-content { background: white; padding: 25px; border-radius: 12px; width: 90%; max-width: 400px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+input, textarea, select { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+
+/* 버튼 스타일 */
+.btn-group { text-align: right; margin-top: 15px; }
+.btn { padding: 10px 16px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 14px; }
+.btn-save { background: #007bff; color: white; }
+.btn-close { background: #eee; margin-right: 8px; }
+.btn-edit { background: #ffc107; color: #333; font-size: 12px; padding: 5px 10px; margin-right: 5px; }
+.btn-del { background: #dc3545; color: white; font-size: 12px; padding: 5px 10px; }
+
+h3 { margin: 0 0 15px 0; color: #333; border-bottom: 2px solid #007bff; padding-bottom: 8px; }
+
+/* 팝업 이미지 및 버튼 영역 */
+.popup-img { width: 100%; margin-top: 8px; border-radius: 4px; display: block; }
+.popup-actions { margin-top: 10px; text-align: right; border-top: 1px solid #eee; padding-top: 8px; }

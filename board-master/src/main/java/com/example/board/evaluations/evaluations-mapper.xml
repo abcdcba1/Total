@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.board.evaluations.EvaluationsMapper">
+  <insert id="createPlace" parameterType="com.example.board.evaluations.EvaluationsEntities$Place">
+    INSERT INTO evaluations (user_id, rating, description, img_path, location)
+    VALUES (
+      #{userId,jdbcType=INTEGER}, 
+      #{rating,jdbcType=INTEGER}, 
+      #{description,jdbcType=VARCHAR}, 
+      #{imgPath,jdbcType=VARCHAR}, 
+      ST_SetSRID(ST_MakePoint(#{lng, jdbcType=DOUBLE}, #{lat, jdbcType=DOUBLE}), 4326)
+    )
+  </insert>
+  <select id="getPlaceReviewer" parameterType="com.example.board.evaluations.EvaluationsEntities$Place" resultType="Integer">
+    SELECT user_id
+    from evaluations
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <select id="getPlaceReviewCount" parameterType="com.example.board.evaluations.EvaluationsEntities$PlaceListCondition"
+          resultType="int">
+    select count(*) from evaluations
+  </select>
+  <select id="getPlaceReviews" parameterType="com.example.board.evaluations.EvaluationsEntities$PlaceListCondition"
+          resultType="com.example.board.evaluations.EvaluationsEntities$PlaceResponse">
+    SELECT 
+      e.id, 
+      e.user_id AS userId,
+      u.nickname, 
+      u.url AS url, 
+      e.rating, 
+      e.description, 
+      e.img_path AS img,           
+      ST_Y(e.location) AS lat, 
+      ST_X(e.location) AS lng 
+    FROM evaluations e
+    INNER JOIN users u ON e.user_id = u.id
+    ORDER BY e.id DESC
+    LIMIT #{limit,jdbcType=INTEGER} OFFSET #{offset,jdbcType=INTEGER}
+  </select>
+  <select id="getPlaceReview" parameterType="Integer"
+          resultType="com.example.board.evaluations.EvaluationsEntities$PlaceResponse">
+    SELECT 
+      e.id, 
+      e.user_id AS userId,
+      u.nickname, 
+      u.url AS url, 
+      e.rating, 
+      e.description, 
+      e.img_path AS img,           
+      ST_Y(e.location) AS lat, 
+      ST_X(e.location) AS lng 
+    FROM evaluations e
+    INNER JOIN users u ON e.user_id = u.id
+    WHERE e.id = #{id,jdbcType=INTEGER}
+  </select>
+  <update id="modify" parameterType="com.example.board.evaluations.EvaluationsEntities$Place">
+    UPDATE evaluations 
+    <set> 
+      rating = #{rating,jdbcType=INTEGER}, 
+      description = #{description,jdbcType=VARCHAR},
+      <if test="imgPath != null">
+        img_path = #{imgPath, jdbcType=VARCHAR}
+      </if>
+    </set>
+    WHERE id = #{id,jdbcType=BIGINT}
+  </update>
+  <delete id="destroy" parameterType="com.example.board.evaluations.EvaluationsEntities$Place">
+    DELETE FROM evaluations
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+</mapper>

@@ -1,0 +1,11 @@
+.git/
+target/
+.devcontainer/
+
+*.Dockerfile
+.dockerignore
+docker-compose.yml
+*.env
+
+media-local/
+media-container/

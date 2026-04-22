@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.board.tokens.TokensMapper">
+  <insert id="createSession" parameterType="com.example.board.tokens.TokensEntities$Session">
+    INSERT INTO sessions (id, account_id, access_token, refresh_token)
+    VALUES (#{id, jdbcType=VARCHAR}, #{accountId,jdbcType=INTEGER}, #{accessToken,jdbcType=VARCHAR}, #{refreshToken,jdbcType=VARCHAR})
+  </insert>
+  <select id="getSessionById" parameterType="String" resultType="com.example.board.tokens.TokensEntities$Session">
+    SELECT id, account_id, access_token, refresh_token
+    FROM sessions where id=#{id, jdbcType=VARCHAR}
+  </select>
+  <update id="updateSessionById" parameterType="com.example.board.tokens.TokensEntities$Session">
+    UPDATE sessions
+    SET
+      access_token = #{accessToken, jdbcType=VARCHAR},
+      refresh_token = #{refreshToken, jdbcType=VARCHAR},
+      updated_at = CURRENT_TIMESTAMP
+    WHERE id=#{id, jdbcType=VARCHAR}
+  </update>
+  <delete id="removeSessionById" parameterType="String">
+    DELETE FROM sessions where id=#{id, jdbcType=VARCHAR}
+  </delete>
+  <delete id="removeSession" parameterType="com.example.board.tokens.TokensEntities$Session">
+    DELETE FROM sessions
+    where id=#{id, jdbcType=VARCHAR} and account_id=#{accountId, jdbcType=INTEGER}
+  </delete>
+</mapper>

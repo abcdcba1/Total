@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.board.comments.CommentsMapper">
+  <insert id="addComment" parameterType="com.example.board.comments.CommentsEntities$Comment"
+          useGeneratedKeys="true" keyProperty="id">
+    INSERT INTO comments (user_id, post_id, content)
+    VALUES (#{userId,jdbcType=INTEGER}, #{postId,jdbcType=BIGINT}, #{content,jdbcType=VARCHAR})
+  </insert>
+  <update id="setCommentParant" parameterType="Long">
+    UPDATE comments 
+    SET 
+      parent_id = #{id,jdbcType=BIGINT}
+    where id=#{id,jdbcType=BIGINT}
+  </update>
+  <insert id="addChildComment" parameterType="com.example.board.comments.CommentsEntities$ChildComment">
+    INSERT INTO comments (user_id, post_id, parent_id, content)
+    SELECT
+      #{userId,jdbcType=INTEGER}, 
+      post_id,
+      id,
+      #{content,jdbcType=VARCHAR}
+    FROM
+      comments
+    WHERE
+      id = #{parentId,jdbcType=BIGINT}
+      AND id = parent_id
+  </insert>
+  <select id="getCommentOwner" parameterType="com.example.board.comments.CommentsEntities$Comment" resultType="Integer">
+    SELECT user_id
+    from comments
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <select id="getCommentCountWithPost" parameterType="com.example.board.comments.CommentsEntities$CommentListCondition"
+          resultType="int">
+    SELECT COUNT(*)
+    FROM public.comments 
+    WHERE post_id = #{postId,jdbcType=BIGINT};
+  </select>
+  <select id="getCommentListWithPost" parameterType="com.example.board.comments.CommentsEntities$CommentListCondition"
+          resultType="com.example.board.comments.CommentsEntities$CommentDetail">
+    SELECT 
+      c.id as id,
+      c.parent_id as parentId,
+      c.post_id as postId,
+      c.content as content,
+      c.created_at as createdAt,
+      c.is_deleted as isDeleted,
+      u.id as userId,
+      u.nickname as nickname, 
+      u.url as url
+    FROM (
+      SELECT id 
+      FROM public.comments 
+      WHERE post_id = #{postId,jdbcType=BIGINT}
+      ORDER BY parent_id DESC, id ASC 
+      LIMIT #{limit,jdbcType=INTEGER} OFFSET #{offset,jdbcType=INTEGER}
+    ) AS p
+    JOIN public.comments c ON p.id = c.id
+    LEFT JOIN public.users u ON c.user_id = u.id;
+  </select>
+  <update id="modifyComment" parameterType="com.example.board.comments.CommentsEntities$Comment">
+    UPDATE comments
+    SET content = #{content,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <delete id="markDeleted" parameterType="Long">
+    UPDATE comments
+    SET
+      is_deleted = true
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+</mapper>

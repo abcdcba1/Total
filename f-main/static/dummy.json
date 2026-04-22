@@ -1,0 +1,59 @@
+{
+  "board": [
+    { "buid": 1, "title": "예시용 게시글 제목1", "commentCount": 5, "writer": "예시용 게시글 작성자1", "regDate": "2026.01.01", "viewCount": 128, "likes": 12 },
+    { "buid": 2, "title": "예시용 게시글 제목2", "commentCount": 5, "writer": "예시용 게시글 작성자2", "regDate": "2026.01.01", "viewCount": 128, "likes": 12 },
+    { "buid": 3, "title": "예시용 게시글 제목3", "commentCount": 5, "writer": "예시용 게시글 작성자3", "regDate": "2026.01.01", "viewCount": 128, "likes": 12 },
+    { "buid": 4, "title": "예시용 게시글 제목4", "commentCount": 5, "writer": "예시용 게시글 작성자4", "regDate": "2026.01.01", "viewCount": 128, "likes": 12 },
+    { "buid": 5, "title": "예시용 게시글 제목5", "commentCount": 5, "writer": "예시용 게시글 작성자5", "regDate": "2026.01.01", "viewCount": 128, "likes": 12 },
+    { "buid": 6, "title": "예시용 게시글 제목6", "commentCount": 5, "writer": "예시용 게시글 작성자6", "regDate": "2026.01.01", "viewCount": 128, "likes": 12 },
+    { "buid": 7, "title": "예시용 게시글 제목7", "commentCount": 5, "writer": "예시용 게시글 작성자7", "regDate": "2026.01.01", "viewCount": 128, "likes": 12 },
+    { "buid": 8, "title": "예시용 게시글 제목8", "commentCount": 5, "writer": "예시용 게시글 작성자8", "regDate": "2026.01.01", "viewCount": 128, "likes": 12 },
+    { "buid": 9, "title": "예시용 게시글 제목9", "commentCount": 5, "writer": "예시용 게시글 작성자9", "regDate": "2026.01.01", "viewCount": 128, "likes": 12 },
+    { "buid": 10, "title": "예시용 게시글 제목10", "commentCount": 5, "writer": "예시용 게시글 작성자10", "regDate": "2026.01.01", "viewCount": 128, "likes": 12 },
+    { "buid": 11, "title": "예시용 게시글 제목11", "commentCount": 5, "writer": "예시용 게시글 작성자11", "regDate": "2026.01.01", "viewCount": 128, "likes": 12 },
+    { "buid": 12, "title": "예시용 게시글 제목12", "commentCount": 5, "writer": "예시용 게시글 작성자12", "regDate": "2026.01.01", "viewCount": 128, "likes": 12 },
+    { "buid": 13, "title": "예시용 게시글 제목13", "commentCount": 5, "writer": "예시용 게시글 작성자13", "regDate": "2026.01.01", "viewCount": 128, "likes": 12 },
+    { "buid": 14, "title": "예시용 게시글 제목14", "commentCount": 5, "writer": "예시용 게시글 작성자14", "regDate": "2026.01.01", "viewCount": 128, "likes": 12 },
+    { "buid": 15, "title": "예시용 게시글 제목15", "commentCount": 5, "writer": "예시용 게시글 작성자15", "regDate": "2026.01.01", "viewCount": 128, "likes": 12 },
+    { "buid": 16, "title": "예시용 게시글 제목16", "commentCount": 5, "writer": "예시용 게시글 작성자16", "regDate": "2026.01.01", "viewCount": 128, "likes": 12 },
+    { "buid": 17, "title": "예시용 게시글 제목17", "commentCount": 5, "writer": "예시용 게시글 작성자17", "regDate": "2026.01.01", "viewCount": 128, "likes": 12 },
+    { "buid": 18, "title": "예시용 게시글 제목18", "commentCount": 5, "writer": "예시용 게시글 작성자18", "regDate": "2026.01.01", "viewCount": 128, "likes": 12 },
+    { "buid": 19, "title": "예시용 게시글 제목19", "commentCount": 5, "writer": "예시용 게시글 작성자19", "regDate": "2026.01.01", "viewCount": 128, "likes": 12 },
+    { "buid": 20, "title": "예시용 게시글 제목20", "commentCount": 5, "writer": "예시용 게시글 작성자20", "regDate": "2026.01.01", "viewCount": 128, "likes": 12 },
+    { "buid": 21, "title": "예시용 게시글 제목21", "commentCount": 5, "writer": "예시용 게시글 작성자21", "regDate": "2026.01.01", "viewCount": 128, "likes": 12 },
+    { "buid": 22, "title": "예시용 게시글 제목22", "commentCount": 5, "writer": "예시용 게시글 작성자22", "regDate": "2026.01.01", "viewCount": 128, "likes": 12 },
+    { "buid": 23, "title": "예시용 게시글 제목23", "commentCount": 5, "writer": "예시용 게시글 작성자23", "regDate": "2026.01.01", "viewCount": 128, "likes": 12 },
+    { "buid": 24, "title": "예시용 게시글 제목24", "commentCount": 5, "writer": "예시용 게시글 작성자24", "regDate": "2026.01.01", "viewCount": 128, "likes": 12 },
+    { "buid": 25, "title": "예시용 게시글 제목25", "commentCount": 5, "writer": "예시용 게시글 작성자25", "regDate": "2026.01.01", "viewCount": 128, "likes": 12 },
+    { "buid": 26, "title": "예시용 게시글 제목26", "commentCount": 5, "writer": "예시용 게시글 작성자26", "regDate": "2026.01.01", "viewCount": 128, "likes": 12 },
+    { "buid": 27, "title": "예시용 게시글 제목27", "commentCount": 5, "writer": "예시용 게시글 작성자27", "regDate": "2026.01.01", "viewCount": 128, "likes": 12 },
+    { "buid": 28, "title": "예시용 게시글 제목28", "commentCount": 5, "writer": "예시용 게시글 작성자28", "regDate": "2026.01.01", "viewCount": 128, "likes": 12 },
+    { "buid": 29, "title": "예시용 게시글 제목29", "commentCount": 5, "writer": "예시용 게시글 작성자29", "regDate": "2026.01.01", "viewCount": 128, "likes": 12 },
+    { "buid": 30, "title": "예시용 게시글 제목30", "commentCount": 5, "writer": "예시용 게시글 작성자130", "regDate": "2026.01.01", "viewCount": 128, "likes": 12 }
+  ],
+
+  "chatRoom": [
+    {"cuid": 1, "participants": ["a, b"]},
+    {"cuid": 2, "participants": ["c, d"]},
+    {"cuid": 3, "participants": ["e, f"]},
+    {"cuid": 4, "participants": ["g, h"]},
+    {"cuid": 5, "participants": ["i, j"]},
+    {"cuid": 6, "participants": ["k, l"]},
+    {"cuid": 7, "participants": ["m, n"]},
+    {"cuid": 8, "participants": ["o, p"]},
+    {"cuid": 9, "participants": ["q, r"]},
+    {"cuid": 0, "participants": ["s, t"]}
+  ],
+
+  "member": [
+    {"isSignIn": true, "muid": 1, "id": "qwe123", "pw": "123", "name": "qwe", "email": "qwe@domain.com"},
+    {"isSignIn": true, "muid": 2, "id": "asd123", "pw": "123", "name": "asd", "email": "asd@omain.com"},
+    {"isSignIn": true, "muid": 3, "id": "zxc123", "pw": "123", "name": "zxc", "email": "zxc@domain.com"},
+    {"isSignIn": true, "muid": 4, "id": "rty123", "pw": "123", "name": "rty", "email": "rty@domain.com"},
+    {"isSignIn": true, "muid": 5, "id": "fgh123", "pw": "123", "name": "fgh", "email": "fgh@domain.com"},
+    {"isSignIn": true, "muid": 6, "id": "vbn123", "pw": "123", "name": "vbn", "email": "vbn@domain.com"},
+    {"isSignIn": true, "muid": 7, "id": "uio123", "pw": "123", "name": "uio", "email": "uio@domain.com"},
+    {"isSignIn": true, "muid": 8, "id": "jkl123", "pw": "123", "name": "jkl", "email": "jkl@domain.com"},
+    {"isSignIn": true, "muid": 9, "id": "nmn123", "pw": "123", "name": "nmn", "email": "nmn@domain.com"}
+  ]
+}

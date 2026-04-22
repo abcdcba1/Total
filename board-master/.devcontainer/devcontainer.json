@@ -1,0 +1,9 @@
+{
+    "name": "Board dev container",
+    "dockerComposeFile": "../docker-compose.yml",
+    "service": "web",
+    "workspaceFolder": "/app",
+    "overrideCommand": true,
+    "remoteUser": "root",
+    "initializeCommand": "docker compose build web && docker compose up -d"
+}
